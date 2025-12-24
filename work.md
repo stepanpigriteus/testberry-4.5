@@ -21,3 +21,18 @@ Cервис должен поддерживать:
 простой UI (на любых технологиях — можно даже на HTML + JS без фреймворков) с формой для создания уведомления и отображением текущих уведомлений и их статусов. Это поможет протестировать сервис без ручных curl-запросов и наглядно увидеть, как он работает.
 
 
+
+
+
+# Полировка
+Bash# CPU профиль (30–60 секунд под нагрузкой)
+curl -o cpu.pprof "http://localhost:6060/debug/pprof/profile?seconds=60"
+
+go tool pprof cpu.pprof
+top 20
+
+# Heap (память в пике нагрузки)
+curl -o heap.pprof http://localhost:6060/debug/pprof/heap
+
+# Allocations
+curl -o allocs.pprof http://localhost:6060/debug/pprof/allocs

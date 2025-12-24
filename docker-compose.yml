@@ -68,6 +68,7 @@ services:
       RABBITMQ_EXCHANGE: ${RABBITMQ_EXCHANGE}
     ports:
       - "8080:8080"
+      - "6060:6060"   # pprof
 
   migrate:
     image: migrate/migrate

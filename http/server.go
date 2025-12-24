@@ -1,4 +1,4 @@
-package http
+package httpsh
 
 import (
 	"encoding/json"

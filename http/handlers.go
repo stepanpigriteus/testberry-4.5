@@ -1,4 +1,4 @@
-package http
+package httpsh
 
 import (
 	"context"
@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+
 	"treeOne/domain"
 
 	"github.com/rs/zerolog"
@@ -89,5 +90,4 @@ func (h *HandleNotify) DeleteNotify(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "ошибка проброшена в хендлер: "+err.Error(), http.StatusBadRequest)
 		return
 	}
-
 }

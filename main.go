@@ -4,7 +4,10 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"treeOne/http"
+	"net/http"
+	_ "net/http/pprof"
+
+	httpsh "treeOne/http"
 	"treeOne/pkg"
 	"treeOne/pkg/rabbit"
 	"treeOne/service"
@@ -45,11 +48,11 @@ func main() {
 	zlog.Logger.Info().Msg("[4.1/6] Init Service")
 	service := service.NewService(storage, zlog.Logger, *client, publisher)
 	zlog.Logger.Info().Msg("[4.2/6] Init Handlers")
-	handlers := http.NewHandleNotify(zlog.Logger, service, *client)
+	handlers := httpsh.NewHandleNotify(zlog.Logger, service, *client)
 	zlog.Logger.Info().Msg("[5/6] Init RabbitMQ")
 	zlog.Logger.Info().Msg("[6/6] Starting Server")
 
-	server := http.NewServer(configs.Port, zlog.Logger, service, storage, handlers, client)
+	server := httpsh.NewServer(configs.Port, zlog.Logger, service, storage, handlers, client)
 
 	go func() {
 		if err := consumer.Consume(msgChan); err != nil {
@@ -69,9 +72,12 @@ func main() {
 			fmt.Printf("Получено: %s\n", msg)
 		}
 	}()
+	go func() {
+		log.Println("pprof listening on :6060")
+		http.ListenAndServe("0.0.0.0:6060", nil) // nil = DefaultServeMux
+	}()
 
 	if err := server.RunServer(); err != nil {
 		zlog.Logger.Error().Msgf("Ошибка запуска сервера: %s", err)
 	}
-
 }
